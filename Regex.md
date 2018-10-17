@@ -28,7 +28,44 @@ Java regex API는 2개의 코어 클래스로 구성되어 있다:
    * The `Matcher` will tell you where in the text (character index) it found the occurrences.
    * You can obtain a `Matcher` instance from a `Pattern` instance.
 
+### Java Regular Expression Example
 
+#### Pattern Example
+
+```java
+// uses a regular expression to check if a text contains the substring http:// :
+
+String text    =
+        "This is the text to be searched " +
+        "for occurrences of the http:// pattern.";
+
+String regex = ".*http://.*";
+
+boolean matches = Pattern.matches(regex, text);
+
+System.out.println("matches = " + matches);
+```
+
+#### Matcher Example
+
+```java
+//  uses the Matcher class to locate multiple occurrences of the substring "is" inside a text:
+String text    =
+        "This is the text which is to be searched " +
+        "for occurrences of the word 'is'.";
+
+String regex = "is";
+
+Pattern pattern = Pattern.compile(regex);
+Matcher matcher = pattern.matcher(text);
+
+int count = 0;
+while(matcher.find()) {
+    count++;
+    System.out.println("found: " + count + " : "
+            + matcher.start() + " - " + matcher.end());
+}
+```
 
 [1]: http://tutorials.jenkov.com/java-regex/index.html
 [2]: https://www.baeldung.com/regular-expressions-java
